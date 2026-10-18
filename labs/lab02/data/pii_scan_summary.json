@@ -1,0 +1,110 @@
+{
+  "scan_dir": "labs/lab02/data/scan",
+  "generated_at": "2026-10-18T14:54:40.155572+00:00",
+  "patterns": [
+    "email",
+    "card",
+    "phone",
+    "ip"
+  ],
+  "masked": true,
+  "scanned_files": 4,
+  "totals": {
+    "email": 4,
+    "card": 3,
+    "phone": 4,
+    "ip": 4
+  },
+  "findings": [
+    {
+      "file": "labs/lab02/data/scan/exports/export.json",
+      "line": 4,
+      "category": "email",
+      "value": "c****l@example.test"
+    },
+    {
+      "file": "labs/lab02/data/scan/exports/export.json",
+      "line": 5,
+      "category": "ip",
+      "value": "203.0.*.*"
+    },
+    {
+      "file": "labs/lab02/data/scan/exports/export.json",
+      "line": 8,
+      "category": "email",
+      "value": "d****e@example.test"
+    },
+    {
+      "file": "labs/lab02/data/scan/exports/export.json",
+      "line": 9,
+      "category": "phone",
+      "value": "+** ** **** 0958"
+    },
+    {
+      "file": "labs/lab02/data/scan/exports/export.json",
+      "line": 12,
+      "category": "card",
+      "value": "4000-****-****-0002"
+    },
+    {
+      "file": "labs/lab02/data/scan/logs/app.log",
+      "line": 1,
+      "category": "email",
+      "value": "a****e@example.test"
+    },
+    {
+      "file": "labs/lab02/data/scan/logs/app.log",
+      "line": 1,
+      "category": "ip",
+      "value": "192.0.*.*"
+    },
+    {
+      "file": "labs/lab02/data/scan/logs/app.log",
+      "line": 2,
+      "category": "phone",
+      "value": "+*** ** *** 45 67"
+    },
+    {
+      "file": "labs/lab02/data/scan/logs/app.log",
+      "line": 3,
+      "category": "card",
+      "value": "4111-****-****-1111"
+    },
+    {
+      "file": "labs/lab02/data/scan/logs/app.log",
+      "line": 4,
+      "category": "ip",
+      "value": "198.51.*.*"
+    },
+    {
+      "file": "labs/lab02/data/scan/notes/users.txt",
+      "line": 2,
+      "category": "email",
+      "value": "b****h@example.test"
+    },
+    {
+      "file": "labs/lab02/data/scan/notes/users.txt",
+      "line": 3,
+      "category": "phone",
+      "value": "+*-***-***-0147"
+    },
+    {
+      "file": "labs/lab02/data/scan/notes/users.txt",
+      "line": 4,
+      "category": "phone",
+      "value": "******4567"
+    },
+    {
+      "file": "labs/lab02/data/scan/notes/users.txt",
+      "line": 5,
+      "category": "ip",
+      "value": "10.20.*.*"
+    },
+    {
+      "file": "labs/lab02/data/scan/notes/users.txt",
+      "line": 6,
+      "category": "card",
+      "value": "5555-****-****-4444"
+    }
+  ]
+}
