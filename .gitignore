@@ -6,3 +6,8 @@ __pycache__/
 /data/
 labs/lab01/data/users.csv
 labs/lab01/data/log.json
+labs/lab03/data/*.sqlite3
+labs/lab03/data/*.sqlite3-*
+labs/lab03/data/*.db
+labs/lab03/data/*.db-*
+labs/lab03/venv/
