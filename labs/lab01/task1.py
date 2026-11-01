@@ -3,11 +3,8 @@ import random
 import re
 import string
 import sys
-import time
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                             '../../')))
-from shared.student import STUDENT_NAME, VARIANT_NUMBER
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 
 def generate_duplicate_passwords(passwords):
@@ -18,18 +15,18 @@ def generate_duplicate_passwords(passwords):
             random_password = passwords[index]
             passwords.append(random_password)
         return True
-    except Exception as error: 
+    except (AttributeError, TypeError, ValueError) as error:
         print(f"[-] Помилка: {error}")
         return False
 
 
 def analyze_char_groups(password, criteria):
     result = {
-            "is_longer": False,
-            "has_digits": False,
-            "has_upper": False,
-            "has_special": False
-            }
+        "is_longer": False,
+        "has_digits": False,
+        "has_upper": False,
+        "has_special": False,
+    }
 
     is_longer = len(password) >= criteria.get("min_length")
     has_digits = bool(re.search(r"[0-9]", password))
@@ -58,15 +55,24 @@ def test_security_password(password, forbidden_passwords, criteria, all_password
     result = analyze_char_groups(password, criteria)
 
     has_lower = bool(re.search(r"[a-z]", password))
-    has_all = (result["is_longer"] and result["has_digits"]
-               and result["has_upper"] and result["has_special"])
+    has_all = (
+        result["is_longer"]
+        and result["has_digits"]
+        and result["has_upper"]
+        and result["has_special"]
+    )
     some_criteria = result["has_digits"] or result["has_upper"] or result["has_special"]
 
     if password in forbidden_passwords or len(password) < min_length:
         security_level = "forbidden"
         return security_level, result
 
-    if result["has_digits"] or result["has_upper"] or result["has_special"] or has_lower:
+    if (
+        result["has_digits"]
+        or result["has_upper"]
+        or result["has_special"]
+        or has_lower
+    ):
         security_level = "weak"
 
     if result["is_longer"] and some_criteria and not has_all:
@@ -75,7 +81,11 @@ def test_security_password(password, forbidden_passwords, criteria, all_password
     if has_all:
         security_level = "strong"
 
-    if has_all and len(password) >= min_length + 4 and all_passwords.count(password) == 1:
+    if (
+        has_all
+        and len(password) >= min_length + 4
+        and all_passwords.count(password) == 1
+    ):
         security_level = "very strong"
 
     return security_level, result

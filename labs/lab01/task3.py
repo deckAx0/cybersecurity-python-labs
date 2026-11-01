@@ -8,28 +8,28 @@ from datetime import datetime
 
 import pandas as pd
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                             '../../')))
-from shared.student import STUDENT_NAME, VARIANT_NUMBER
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
+from shared.student import VARIANT_NUMBER
 
 PERSONAL_SALT = str(VARIANT_NUMBER).zfill(5)
-DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 users_db = []
 
 # Task 3
 users_to_register = (
-                        ('admin', 'password1234567890'),
-                        ('qa_test', 'Axw1#0!Zq3C1mgA@a07MnAg'),
-                        ('nazar', '12345678901234567890'),
-                        ('matviy', 'Vk!8A?7$aCjA19JaAh%qwgA45'),
-                        ('ebaka228', 'ebaka22888888888'),
-                        ('kerberos_cooker', 'roasting_attacks_enjoyer'),
-                        ('wiener', 'peteraasdfasdeasdfsadfgdsdsf'),
-                        ('" OR 1=1-- -', 'asdfasdfasdf" OR 1=1-- -'),
-                        ('osiris', '4bid_the_best_XDDDDD'),
-                        ('{{7*7}}', 'reallystrongpassword123456')
-                        )
+    ("admin", "password1234567890"),
+    ("qa_test", "Axw1#0!Zq3C1mgA@a07MnAg"),
+    ("nazar", "12345678901234567890"),
+    ("matviy", "Vk!8A?7$aCjA19JaAh%qwgA45"),
+    ("ebaka228", "ebaka22888888888"),
+    ("kerberos_cooker", "roasting_attacks_enjoyer"),
+    ("wiener", "peteraasdfasdeasdfsadfgdsdsf"),
+    ('" OR 1=1-- -', 'asdfasdfasdf" OR 1=1-- -'),
+    ("osiris", "4bid_the_best_XDDDDD"),
+    ("{{7*7}}", "reallystrongpassword123456"),
+)
+
 
 class ValidationError(Exception):
     pass
@@ -42,9 +42,11 @@ def generate_hash(password: str, salt: str = "00000") -> str:
         raise ValueError("Сіль або пароль не можуть бути пустими")
 
     if min_length > len(password):
-        raise ValidationError(f"Пароль має містити не менше {min_length} символів\nВаш пароль містить {len(password)} символів")
+        raise ValidationError(
+            f"Пароль має містити не менше {min_length} символів\nВаш пароль містить {len(password)} символів"
+        )
 
-    return (hashlib.sha3_256((salt+password).encode())).hexdigest()
+    return (hashlib.sha3_256((salt + password).encode())).hexdigest()
 
 
 def create_user(username, password):
@@ -52,7 +54,7 @@ def create_user(username, password):
 
 
 def create_users(users_list):
-    db_file = os.path.join(DATA_DIR, 'users.csv')
+    db_file = os.path.join(DATA_DIR, "users.csv")
 
     try:
         os.makedirs(DATA_DIR, exist_ok=True)
@@ -60,26 +62,28 @@ def create_users(users_list):
         if not os.path.isfile(db_file):
             open(db_file, "w").close()
     except (OSError, PermissionError, FileNotFoundError) as e:
-        print(f'[-] Халепа! Не змогли створити файл/папку: {e}')
+        print(f"[-] Халепа! Не змогли створити файл/папку: {e}")
         return False
     else:
-        print(f'[+] Створили БД за шляхом: {db_file}\n')
+        print(f"[+] Створили БД за шляхом: {db_file}\n")
 
     try:
-        with open(db_file, 'w', newline='', encoding='utf-8') as db:
+        with open(db_file, "w", newline="", encoding="utf-8") as db:
             writer = csv.writer(db)
-            writer.writerow(['Username', 'password_hash'])
-            writer.writerows(create_user(username, password) for username, password in users_list)
+            writer.writerow(["Username", "password_hash"])
+            writer.writerows(
+                create_user(username, password) for username, password in users_list
+            )
     except (OSError, PermissionError, ValidationError, ValueError) as e:
-        print(f'[-] Помилка: {e}')
+        print(f"[-] Помилка: {e}")
         return False
     else:
-        print('[+] Користувачів записано!\n')
+        print("[+] Користувачів записано!\n")
         return True
 
 
 def read_db():
-    path = os.path.join(DATA_DIR, 'users.csv')
+    path = os.path.join(DATA_DIR, "users.csv")
 
     try:
         df = pd.read_csv(path)
@@ -89,7 +93,7 @@ def read_db():
         return list_of_lists
 
     except (OSError, PermissionError, FileNotFoundError) as e:
-        print(f'[-] Помилка: {e}')
+        print(f"[-] Помилка: {e}")
         return False
 
 
@@ -110,12 +114,12 @@ def log_event(func):
                 "args": [],
                 "kwargs": {},
             }
-            log_path = os.path.join(DATA_DIR, 'log.json')
+            log_path = os.path.join(DATA_DIR, "log.json")
             try:
                 os.makedirs(DATA_DIR, exist_ok=True)
 
                 if os.path.isfile(log_path):
-                    with open(log_path, 'r', encoding='utf-8') as f:
+                    with open(log_path, "r", encoding="utf-8") as f:
                         try:
                             logs = json.load(f)
                         except json.JSONDecodeError:
@@ -125,10 +129,10 @@ def log_event(func):
 
                 logs.append(event)
 
-                with open(log_path, 'w', encoding='utf-8') as f:
+                with open(log_path, "w", encoding="utf-8") as f:
                     json.dump(logs, f, ensure_ascii=False, indent=2)
             except (OSError, FileNotFoundError, PermissionError) as e:
-                print(f'[-] Не вдалося записати лог: {e}')
+                print(f"[-] Не вдалося записати лог: {e}")
 
     return wrapper
 
@@ -136,16 +140,16 @@ def log_event(func):
 @log_event
 def login(username: str, password: str) -> bool:
     if not username or not password:
-        raise ValueError('Username та password не можуть бути порожніми')
+        raise ValueError("Username та password не можуть бути порожніми")
 
     password_hash = generate_hash(password, PERSONAL_SALT)
     is_valid = any(u == username and h == password_hash for u, h in users_db)
 
     if not is_valid:
-        print('[-] Неправильний логін або пароль')
+        print("[-] Неправильний логін або пароль")
         return False
 
-    print('[+] Креди Вірні')
+    print("[+] Креди Вірні")
     return True
 
 
@@ -164,10 +168,10 @@ def main():
 
     while True:
         try:
-            username = input('Username: ')
-            password = input('Password: ')
+            username = input("Username: ")
+            password = input("Password: ")
 
             if login(username, password):
                 break
         except (ValueError, ValidationError) as e:
-            print(f'[-] {e}')
+            print(f"[-] {e}")
